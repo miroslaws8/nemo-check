@@ -1,6 +1,11 @@
 <!-- Written by `pnpm action:repo` from check/ in https://github.com/miroslaws8/nemo: change it there. -->
 # nemo check on every pull request
 
+> This is the GitHub Action of **[nemo](https://github.com/miroslaws8/nemo)**, QA automation for
+> web apps: it runs the npm package [`nemo-qa`](https://www.npmjs.com/package/nemo-qa). nemo's
+> code, docs and issues live in [miroslaws8/nemo](https://github.com/miroslaws8/nemo); this
+> repository is a copy of its `check/` folder, published for GitHub Marketplace.
+
 A GitHub Action that runs [`nemo check`](https://github.com/miroslaws8/nemo/blob/main/docs/guide.md#nemo-check-any-site-no-config) on a
 pull request's preview deployment and comments on the pull request with what is broken: error
 pages, errors in the console, the site's own failed requests, and pages that scroll sideways on a
