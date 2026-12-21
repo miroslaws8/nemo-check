@@ -1,0 +1,91 @@
+name: Nemo Check
+description: Check deployed websites on desktop and mobile, with reports and pull request feedback.
+author: miroslaws8
+branding:
+  icon: check-circle
+  color: green
+
+inputs:
+  url:
+    description: "Start URL of the deployed website."
+    required: true
+  pages:
+    description: "Number of pages to check (1-50)."
+    required: false
+    default: ""
+  device:
+    description: "Playwright Chromium phone device; empty uses Pixel 7."
+    required: false
+    default: ""
+  phone:
+    description: "Check pages on a phone."
+    required: false
+    default: "true"
+  desktop:
+    description: "Check pages on desktop."
+    required: false
+    default: "true"
+  comment:
+    description: "Post or update a pull request comment."
+    required: false
+    default: "true"
+  fail-on-problems:
+    description: "Fail when page problems are found."
+    required: false
+    default: "true"
+  version:
+    description: "nemo-qa version to run."
+    required: false
+    default: "0.4.5"
+  pull-request:
+    description: "Optional pull request number."
+    required: false
+    default: ""
+  artifact-name:
+    description: "Name of the HTML report artifact."
+    required: false
+    default: "nemo-check-report"
+  badge:
+    description: "Publish badge on default-branch pushes (requires contents write)."
+    required: false
+    default: "false"
+  badge-branch:
+    description: "Branch storing generated badges."
+    required: false
+    default: "nemo-badges"
+  github-token:
+    description: "Token for comments and badges."
+    required: false
+    default: "${{ github.token }}"
+
+outputs:
+  problems:
+    description: "Number of page-and-device checks with problems."
+    value: ${{ steps.nemo.outputs.problems }}
+  ok:
+    description: "Whether every check passed."
+    value: ${{ steps.nemo.outputs.ok }}
+  report-artifact:
+    description: "URL of the HTML report artifact."
+    value: ${{ steps.nemo.outputs.report-artifact }}
+
+runs:
+  using: composite
+  steps:
+    - name: Run Nemo Check
+      id: nemo
+      uses: miroslaws8/nemo/check@57a412c54f5a984465d5b9fc8cd50583fd9d4b6b
+      with:
+        url: ${{ inputs.url }}
+        pages: ${{ inputs.pages }}
+        device: ${{ inputs.device }}
+        phone: ${{ inputs.phone }}
+        desktop: ${{ inputs.desktop }}
+        comment: ${{ inputs.comment }}
+        fail-on-problems: ${{ inputs.fail-on-problems }}
+        version: ${{ inputs.version }}
+        pull-request: ${{ inputs.pull-request }}
+        artifact-name: ${{ inputs.artifact-name }}
+        badge: ${{ inputs.badge }}
+        badge-branch: ${{ inputs.badge-branch }}
+        github-token: ${{ inputs.github-token }}
